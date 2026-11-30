@@ -6,13 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
   <title>MyCCP privacy</title>
   <meta name="theme-color" content="#000000"/>
-  <link rel="manifest" href="../manifest.json"/>
-  <link rel="icon" type="image/x-icon" href="../favicon.ico"/>
-  <link rel="icon" type="image/png" href="../icons/icon-192.png"/>
-  <link rel="apple-touch-icon" href="../icons/icon-192.png"/>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="../css/main.css"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADBElEQVR4nO2WTWhcVRTHf/e954TM0NTgR0gUYjSYVmM6xlakXQRREySW4iIFi9ZFBbsxNn7gpqhgFV20NH6DhVazaIsgiKAgKqkFi0ldJFXRIO0oNE4bg5hkpknn3fN3MY22YGbGhcTF/OHy4L7DOb97zj3nPWdmYhkVLGfwKkAVoArwvwCIKjWMrfgMA3CAGZggCED6+93ifhgW7crJVTIJ3UWepAsB/iF3sYcovNS2nEqWQCoGnzkHjx0UOz80zEQYwPAP4tFBcfBLz/a3jNc+MaIQPv0Otr5kfHvKcM5R7ngVlWBuXrzxPijnSNQGbGk37uuPyZ0QN+9xrIgi+p82auKY/l0L3N4GrU0pvImgXB3MTEst702SKfub1xVrZ3X5Dafl2k+q/s7f1bhhSsmrTmr369OSTOs3nxUrx9WeHlNuZkGS5P3SvhdXBV3gcOaZPv492zbFbFl1hvzXw3zwaoL81Clmzs5ggqceOAd/jPLME3UkV1zGwvn4kruzlCpqw9pEwMauJDelY94cWsPYsbu545Y6erpqaG4rEDjHdU313NXVSktzPeCoiSpssJIlMC9vXnOa1eN+uxonG9TwY4NeOfOiRgrHtWFunRp+uVI9E/dq3+w+rc+v062/ptWb6dVYbkwmU2xxyRKUxDSMyEXsnHqWwYm32d/8LslkLaGPuH9iE9fnW3nn2v3kgzyZ+QxfTY4y0jbKxqO9bJt4hNF7RpBUeiCUoot9LElKf5RW5+HbtKjsfFYMouGfj/y1dyBzQImhhLoPd6vu5ZV64eguSVLBF0pmoOQg8vJEQcTeb/Yy8PEAW9c+zHlboDF1DV9kPiOby9K3qo/T+UlaalrYc2Q37/UN0XF1B2uaOoqnL6OSJQhdiMnY0bmDpFIcOnGIVJCi58Zunuwc4LnPn2f8p3G623pYXb+a6fZpHko/WIQ3T+DK3/GKRjGAq6SnLgQGKgoO/+Zj5AvFuaxFGIfJ45xDEoELkEQYhGV9XayKM/Bfadn/B6oAVYAqwLID/AkS/yfbiURdngAAAABJRU5ErkJggg=="/>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
     *, *::before, *::after { -webkit-tap-highlight-color: transparent; }
     /* ============================================================
        Privacy page — ALWAYS pure black background, all text white
@@ -181,13 +177,7 @@
 <div id="app">
 
   <header class="subpage-header">
-    <button class="back-btn" onclick="history.back()">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
-      </svg>
-    </button>
     <div class="subpage-title" data-i18n="privacy">privacy</div>
-    <div style="width:42px;"></div>
   </header>
 
   <main class="main-content subpage-content" style="padding:16px;">
@@ -557,8 +547,6 @@
 </div>
 </div><!-- end #app-wrapper -->
 <div id="toast" class="toast" style="bottom:20px;"></div>
-<script src="../js/i18n.js"></script>
-<script src="../js/app.js"></script>
 <script>
   const PRIV_LANG_META = {
     ar: { flag: '🇩🇿', name: 'العربية' },
