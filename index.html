@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>(function(){var l=localStorage.getItem("lang")||"ar";var t=localStorage.getItem("theme")||"light";var d=l==="ar"?"rtl":"ltr";document.documentElement.setAttribute("lang",l);document.documentElement.setAttribute("dir",d);document.documentElement.setAttribute("data-dir",d);document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("no-transition-init");})();</script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>MyCCP privacy</title>
+  <meta name="theme-color" content="#000000"/>
+  <link rel="manifest" href="../manifest.json"/>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico"/>
+  <link rel="icon" type="image/png" href="../icons/icon-192.png"/>
+  <link rel="apple-touch-icon" href="../icons/icon-192.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <style>
+    *, *::before, *::after { -webkit-tap-highlight-color: transparent; }
+    /* ============================================================
+       Privacy page — ALWAYS pure black background, all text white
+    ============================================================ */
+    html, body, #app-wrapper, #app,
+    .main-content, .subpage-content { background: #000000 !important; color: #ffffff !important; }
+    html { background: #000000 !important; }
+
+    .subpage-header { background: #000000 !important; border-bottom: 1px solid #1a1a2e !important; }
+    .subpage-title  { color: #ffffff !important; font-size: 1.2rem !important; }
+    .back-btn       { color: #ffffff !important; }
+
+    /* Language selector */
+    .privacy-lang-selector {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .priv-lang-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #1e2d60;
+      background: #0a0a18;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .priv-lang-btn .chevron { transition: transform 0.2s; }
+    .priv-lang-btn.open { border-color: #3b5bdb; }
+    .priv-lang-btn.open .chevron { transform: rotate(180deg); }
+    .priv-lang-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      background: #0a0a18;
+      border: 1.5px solid #1e2d60;
+      border-radius: 12px;
+      overflow: hidden;
+      z-index: 100;
+      min-width: 160px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+    .priv-lang-dropdown.open { display: block; }
+    .priv-lang-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 16px;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: start;
+      transition: background 0.15s;
+    }
+    .priv-lang-item:hover { background: rgba(255,255,255,0.08); }
+    .priv-lang-item.active { color: #ffffff; font-weight: 800; }
+    .priv-lang-item .check { margin-inline-start: auto; opacity: 0; }
+    .priv-lang-item.active .check { opacity: 1; }
+
+    /* Content blocks */
+    .privacy-block {
+      background: #0a0a18;
+      border: 1px solid #1a1a2e;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .privacy-block-title {
+      font-size: 1rem;
+      color: #ffffff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+    }
+    .privacy-point {
+      display: flex;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #1a1a2e;
+      align-items: flex-start;
+    }
+    .privacy-point:last-child { border-bottom: none; padding-bottom: 0; }
+    .privacy-point-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      background: rgba(255,255,255,0.08);
+    }
+    .privacy-point-body { flex: 1; }
+    .privacy-point-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .privacy-point-text {
+      font-size: 0.88rem;
+      color: #ffffff;
+      line-height: 1.7;
+      opacity: 0.82;
+    }
+
+    /* Lists inside blocks */
+    .privacy-block ul {
+      margin: 10px 0 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #ffffff;
+      line-height: 1.8;
+    }
+    .privacy-block ul li span.label {
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .privacy-block p, .privacy-block div {
+      color: #ffffff !important;
+    }
+
+    /* Summary/contact block */
+    .privacy-contact {
+      background: #060614;
+      border: 1px solid #1a1a2e;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .privacy-contact a   { color: #ffffff; font-weight: 700; text-decoration: underline; font-size: 0.95rem; }
+    .privacy-date        { font-size: 0.8rem; color: #ffffff; margin-top: 6px; opacity: 0.6; }
+
+    /* Links everywhere white */
+    a { color: #ffffff !important; }
+
+    .main-content { padding-bottom: 24px; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #000; }
+    ::-webkit-scrollbar-thumb { background: #1e2d4f; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<div id="app-wrapper">
+<div id="app">
+
+  <header class="subpage-header">
+    <button class="back-btn" onclick="history.back()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+      </svg>
+    </button>
+    <div class="subpage-title" data-i18n="privacy">privacy</div>
+    <div style="width:42px;"></div>
+  </header>
+
+  <main class="main-content subpage-content" style="padding:16px;">
+
+    <!-- Language selector -->
+    <div class="privacy-lang-selector">
+      <div style="position:relative;">
+        <button class="priv-lang-btn" id="privLangBtn" onclick="togglePrivLangDropdown()">
+          <span id="privSelectedFlag">🇩🇿</span>
+          <span id="privSelectedName">العربية</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="priv-lang-dropdown" id="privLangDropdown">
+          <button class="priv-lang-item" data-lang="ar" onclick="setPrivacyLang('ar',this)">
+            <span>🇩🇿</span><span>العربية</span>
+            <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button class="priv-lang-item" data-lang="fr" onclick="setPrivacyLang('fr',this)">
+            <span>🇫🇷</span><span>Français</span>
+            <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button class="priv-lang-item" data-lang="en" onclick="setPrivacyLang('en',this)">
+            <span>🇺🇸</span><span>English</span>
+            <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ARABIC ===== -->
+    <div class="privacy-lang" id="pl_ar" dir="rtl">
+
+      <div class="privacy-block">
+        <div class="privacy-block-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          مبادئ الخصوصية
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">التخزين المحلي داخل التطبيق فقط</div>
+            <div class="privacy-point-text">جميع بياناتك — أرقام الحسابات، الأسماء، سجل العمليات — تُحفظ حصرياً داخل التطبيق على جهازك الشخصي. لا تُرسَل أي بيانات إلى أي خادم في أي وقت.</div>
+          </div>
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">لا اتصال بالإنترنت للبيانات</div>
+            <div class="privacy-point-text">التطبيق لا يرسل ولا يستقبل أي بيانات شخصية عبر الإنترنت. جميع العمليات الحسابية (تحويل CCP إلى RIP، احتساب الرسوم) تتم محلياً على جهازك بالكامل.</div>
+          </div>
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">لا حساب مستخدم — لا تسجيل دخول</div>
+            <div class="privacy-point-text">لا نطلب منك إنشاء حساب أو تسجيل دخول. التطبيق يعمل بدون هوية، ولا نعرف من أنت ولا نريد معرفة ذلك. خصوصيتك مكفولة بالكامل.</div>
+          </div>
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">لا تتبع — لا تحليلات — لا إعلانات</div>
+            <div class="privacy-point-text">لا نستخدم أي أدوات تتبع أو تحليلات أو إعلانات. لا نراقب كيف تستخدم التطبيق، ولا نجمع أي إحصائيات عن سلوكك أو أجهزتك.</div>
+          </div>
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">حقك الكامل في الحذف</div>
+            <div class="privacy-point-text">يمكنك في أي وقت: حذف حسابات مفردة أو جميعها من صفحة "الحسابات"، مسح سجل العمليات من صفحة "السجل"، ومسح جميع البيانات عبر إعدادات المتصفح.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="privacy-block">
+        <div class="privacy-block-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          ما الذي يُخزَّن على جهازك؟
+        </div>
+        <div style="font-size:0.9rem;color:#ffffff;line-height:1.8;opacity:0.9;">
+          التطبيق يحفظ فقط ما تدخله أنت بنفسك داخل التطبيق على جهازك:
+          <ul style="margin:10px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;">
+            <li><strong style="color:#ffffff;">الحسابات المحفوظة:</strong> الاسم، رقم CCP، المفتاح، رقم RIP</li>
+            <li><strong style="color:#ffffff;">سجل العمليات:</strong> سجل اختياري للعمليات التي أجريتها (يمكن تعطيله)</li>
+            <li><strong style="color:#ffffff;">إعدادات التطبيق:</strong> اللغة، النمط، حجم الخط، اللون المخصص</li>
+            <li><strong style="color:#ffffff;">المفضلة:</strong> الحسابات التي أضفتها للمفضلة</li>
+          </ul>
+          <br/>لا نجمع أي معلومات تقنية كعنوان IP، نوع الجهاز، أو بيانات الموقع الجغرافي.
+        </div>
+      </div>
+
+      <div class="privacy-block">
+        <div class="privacy-block-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          حقوقك كمستخدم
+        </div>
+        <div style="font-size:0.9rem;color:#ffffff;line-height:1.8;opacity:0.9;">
+          نظراً لأن جميع البيانات محلية على جهازك، فأنت تتمتع بالتحكم الكامل:
+          <ul style="margin:10px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;">
+            <li><strong style="color:#ffffff;">الوصول:</strong> جميع بياناتك مرئية في التطبيق في أي وقت</li>
+            <li><strong style="color:#ffffff;">التعديل:</strong> يمكنك تعديل أي حساب محفوظ</li>
+            <li><strong style="color:#ffffff;">التصدير:</strong> تصدير جميع حساباتك بصيغة JSON للنسخ الاحتياطي</li>
+            <li><strong style="color:#ffffff;">الحذف:</strong> حذف بيانات مفردة أو جميعها في أي وقت</li>
+            <li><strong style="color:#ffffff;">الإيقاف:</strong> إيقاف سجل العمليات من الإعدادات</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="privacy-block">
+        <div class="privacy-block-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          إخلاء المسؤولية
+        </div>
+        <div style="font-size:0.9rem;color:#ffffff;line-height:1.8;opacity:0.9;">
+          تطبيق MY CCP غير تابع لبريد الجزائر أو أي جهة حكومية رسمية. الخدمات المقدمة هي أدوات مساعدة لأغراض إرشادية فقط. تحقق دائماً من صحة البيانات قبل إجراء أي معاملة مالية عبر الموقع الرسمي: <a href="https://www.poste.dz" target="_blank" rel="noopener">www.poste.dz</a>
+          <br/><br/>
+          قد نقوم بتحديث هذه السياسة من وقت لآخر. التغييرات الجوهرية سيتم الإعلان عنها داخل التطبيق.
+        </div>
+      </div>
+
+      <div class="privacy-contact">
+        <div style="font-size:0.88rem;color:#ffffff;">للتواصل أو الاستفسار: <a href="mailto:myccp.app@gmail.com">myccp.app@gmail.com</a></div>
+        <div class="privacy-date">آخر تحديث: نوفمبر 2026</div>
+      </div>
+    </div>
+
+    <!-- ===== FRENCH ===== -->
+    <div class="privacy-lang" id="pl_fr" dir="ltr" style="display:none;">
+
+      <div class="privacy-block">
+        <div class="privacy-block-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Principes de Confidentialité
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">Stockage local dans l'application uniquement</div>
+            <div class="privacy-point-text">Toutes vos données — numéros de compte, noms, historique — sont stockées exclusivement dans l'application sur votre appareil personnel. Aucune donnée n'est jamais envoyée à un serveur.</div>
+          </div>
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">Aucune connexion Internet pour les données</div>
+            <div class="privacy-point-text">L'application n'envoie ni ne reçoit aucune donnée personnelle via Internet. Tous les calculs (conversion CCP → RIP, calcul des frais) s'effectuent entièrement en local sur votre appareil.</div>
+          </div>
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">Pas de compte — pas de connexion requise</div>
+            <div class="privacy-point-text">Nous ne vous demandons pas de créer un compte ou de vous connecter. L'application fonctionne sans identité, et nous ne savons pas qui vous êtes.</div>
+          </div>
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">Aucun suivi — aucune analyse — aucune publicité</div>
+            <div class="privacy-point-text">Nous n'utilisons aucun outil de suivi, d'analyse ou de publicité. Nous ne surveillons pas votre utilisation de l'application et ne collectons aucune statistique sur votre comportement.</div>
+          </div>
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">Droit à la suppression total</div>
+            <div class="privacy-point-text">Vous pouvez à tout moment supprimer des comptes individuels ou tous les comptes depuis "Comptes", effacer l'historique depuis "Historique", et supprimer toutes les données via les paramètres du navigateur.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="privacy-block">
+        <div class="privacy-block-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Que stocke l'application ?
+        </div>
+        <div style="font-size:0.9rem;color:#ffffff;line-height:1.8;opacity:0.9;">
+          L'application sauvegarde uniquement ce que vous saisissez, en local dans l'application sur votre appareil :
+          <ul style="margin:10px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;">
+            <li><strong style="color:#ffffff;">Comptes sauvegardés :</strong> nom, numéro CCP, clé, numéro RIP</li>
+            <li><strong style="color:#ffffff;">Historique des opérations :</strong> journal optionnel (peut être désactivé)</li>
+            <li><strong style="color:#ffffff;">Paramètres :</strong> langue, thème, taille de police, couleur personnalisée</li>
+            <li><strong style="color:#ffffff;">Favoris :</strong> les comptes que vous avez marqués</li>
+          </ul>
+          <br/>Nous ne collectons aucune donnée technique : adresse IP, type d'appareil ou localisation.
+        </div>
+      </div>
+
+      <div class="privacy-block">
+        <div class="privacy-block-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Vos droits en tant qu'utilisateur
+        </div>
+        <div style="font-size:0.9rem;color:#ffffff;line-height:1.8;opacity:0.9;">
+          Puisque toutes les données sont locales sur votre appareil, vous avez un contrôle total :
+          <ul style="margin:10px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;">
+            <li><strong style="color:#ffffff;">Accès :</strong> toutes vos données sont visibles dans l'application</li>
+            <li><strong style="color:#ffffff;">Modification :</strong> modifiez n'importe quel compte enregistré</li>
+            <li><strong style="color:#ffffff;">Export :</strong> exportez vos comptes en JSON pour sauvegarde</li>
+            <li><strong style="color:#ffffff;">Suppression :</strong> supprimez des données individuelles ou tout effacer</li>
+            <li><strong style="color:#ffffff;">Désactivation :</strong> désactivez l'historique depuis les paramètres</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="privacy-block">
+        <div class="privacy-block-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Avertissement
+        </div>
+        <div style="font-size:0.9rem;color:#ffffff;line-height:1.8;opacity:0.9;">
+          MY CCP n'est pas affilié à Algérie Poste ou à toute entité gouvernementale. Les services fournis sont des outils d'assistance à titre indicatif uniquement. Vérifiez toujours l'exactitude des données sur le site officiel : <a href="https://www.poste.dz" target="_blank" rel="noopener">www.poste.dz</a>
+          <br/><br/>
+          Nous pouvons mettre à jour cette politique de temps à autre. Les changements importants seront annoncés dans l'application.
+        </div>
+      </div>
+
+      <div class="privacy-contact">
+        <div style="font-size:0.88rem;color:#ffffff;">Contact : <a href="mailto:myccp.app@gmail.com">myccp.app@gmail.com</a></div>
+        <div class="privacy-date">Dernière mise à jour : Novembre 2026</div>
+      </div>
+    </div>
+
+    <!-- ===== ENGLISH ===== -->
+    <div class="privacy-lang" id="pl_en" dir="ltr" style="display:none;">
+
+      <div class="privacy-block">
+        <div class="privacy-block-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Privacy Principles
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">Local App Storage Only</div>
+            <div class="privacy-point-text">All your data — account numbers, names, operation history — is stored exclusively inside the app on your personal device. No data is ever sent to any server.</div>
+          </div>
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">No Internet Data Connection</div>
+            <div class="privacy-point-text">The app does not send or receive any personal data over the Internet. All calculations (CCP → RIP conversion, fee calculation) happen entirely locally on your device.</div>
+          </div>
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">No Account — No Login Required</div>
+            <div class="privacy-point-text">We do not ask you to create an account or log in. The app works without any identity, and we do not know who you are and have no interest in knowing.</div>
+          </div>
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">No Tracking — No Analytics — No Ads</div>
+            <div class="privacy-point-text">We do not use any tracking, analytics, or advertising tools. We do not monitor how you use the app and collect no statistics about your behaviour.</div>
+          </div>
+        </div>
+
+        <div class="privacy-point">
+          <div class="privacy-point-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </div>
+          <div class="privacy-point-body">
+            <div class="privacy-point-title">Full Right to Deletion</div>
+            <div class="privacy-point-text">You can at any time delete individual or all accounts from the "Accounts" page, clear the operation history from the "History" page, and remove all data via the browser settings.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="privacy-block">
+        <div class="privacy-block-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          What Does the App Store?
+        </div>
+        <div style="font-size:0.9rem;color:#ffffff;line-height:1.8;opacity:0.9;">
+          The app only saves what you enter yourself, locally inside the app on your device:
+          <ul style="margin:10px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;">
+            <li><strong style="color:#ffffff;">Saved accounts:</strong> name, CCP number, key, RIP number</li>
+            <li><strong style="color:#ffffff;">Operation history:</strong> optional log (can be disabled)</li>
+            <li><strong style="color:#ffffff;">Settings:</strong> language, theme, font size, custom colour</li>
+            <li><strong style="color:#ffffff;">Favourites:</strong> accounts you have starred</li>
+          </ul>
+          <br/>We do not collect any technical data: IP address, device type, or location.
+        </div>
+      </div>
+
+      <div class="privacy-block">
+        <div class="privacy-block-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Your Rights as a User
+        </div>
+        <div style="font-size:0.9rem;color:#ffffff;line-height:1.8;opacity:0.9;">
+          Since all data is local on your device, you have full control:
+          <ul style="margin:10px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;">
+            <li><strong style="color:#ffffff;">Access:</strong> all your data is visible in the app at any time</li>
+            <li><strong style="color:#ffffff;">Edit:</strong> modify any saved account</li>
+            <li><strong style="color:#ffffff;">Export:</strong> export all accounts as JSON for backup</li>
+            <li><strong style="color:#ffffff;">Delete:</strong> remove individual data or wipe everything</li>
+            <li><strong style="color:#ffffff;">Disable:</strong> turn off operation history from settings</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="privacy-block">
+        <div class="privacy-block-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Disclaimer
+        </div>
+        <div style="font-size:0.9rem;color:#ffffff;line-height:1.8;opacity:0.9;">
+          MY CCP is not affiliated with Algérie Poste or any government body. The services provided are assistance tools for guidance purposes only. Always verify data accuracy before any financial transaction at the official site: <a href="https://www.poste.dz" target="_blank" rel="noopener">www.poste.dz</a>
+          <br/><br/>
+          We may update this policy from time to time. Significant changes will be announced within the app.
+        </div>
+      </div>
+
+      <div class="privacy-contact">
+        <div style="font-size:0.88rem;color:#ffffff;">Contact: <a href="mailto:myccp.app@gmail.com">myccp.app@gmail.com</a></div>
+        <div class="privacy-date">Last updated: November 2026</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</div><!-- end #app-wrapper -->
+<div id="toast" class="toast" style="bottom:20px;"></div>
+<script src="../js/i18n.js"></script>
+<script src="../js/app.js"></script>
+<script>
+  const PRIV_LANG_META = {
+    ar: { flag: '🇩🇿', name: 'العربية' },
+    fr: { flag: '🇫🇷', name: 'Français' },
+    en: { flag: '🇺🇸', name: 'English' }
+  };
+
+  // Always open in English by default
+  setPrivacyLang('en', null);
+
+  function togglePrivLangDropdown() {
+    const btn = document.getElementById('privLangBtn');
+    const dd  = document.getElementById('privLangDropdown');
+    const open = dd.classList.toggle('open');
+    btn.classList.toggle('open', open);
+  }
+
+  function setPrivacyLang(lang, btn) {
+    document.getElementById('privLangDropdown').classList.remove('open');
+    document.getElementById('privLangBtn').classList.remove('open');
+    document.querySelectorAll('.privacy-lang').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.priv-lang-item').forEach(b => b.classList.remove('active'));
+    const target = document.getElementById('pl_' + lang);
+    if (target) target.style.display = 'block';
+    document.querySelectorAll('.priv-lang-item').forEach(b => {
+      if (b.getAttribute('data-lang') === lang) b.classList.add('active');
+    });
+    const meta = PRIV_LANG_META[lang] || PRIV_LANG_META['ar'];
+    document.getElementById('privSelectedFlag').textContent = meta.flag;
+    document.getElementById('privSelectedName').textContent = meta.name;
+    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  }
+
+  document.addEventListener('click', e => {
+    const wrapper = document.querySelector('.privacy-lang-selector');
+    if (wrapper && !wrapper.contains(e.target)) {
+      document.getElementById('privLangDropdown').classList.remove('open');
+      document.getElementById('privLangBtn').classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
